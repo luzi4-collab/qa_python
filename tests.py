@@ -154,7 +154,7 @@ class TestBooksCollector:
         collector.add_new_book('Час быка')
         collector.set_book_genre(name='Час быка', genre='Фантастика')
 
-        assert len(collector.get_books_for_children()) == 1
+        assert 'Час быка' in collector.get_books_for_children() and 'Золотой жук' not in collector.get_books_for_children()
 
     # 10. тест метода add_book_in_favorites
     # позитивная проверка: в словаре есть книга, в избранном нет книги
