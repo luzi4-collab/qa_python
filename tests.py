@@ -41,8 +41,7 @@ class TestBooksCollectorPositive:
             'Учебник французского языка Уровень C1-C2'
         ]
     )
-    def test_add_new_book_name_from_one_to_forty_letters_positive(self,name):
-        collector = BooksCollector()
+    def test_add_new_book_name_from_one_to_forty_letters_positive(self,collector,name):
 
         collector.add_new_book(name)
 
@@ -52,8 +51,7 @@ class TestBooksCollectorPositive:
     # позитивная проверка: название книги добавлено в словарь, жанр из списка жанров
 
     @pytest.mark.parametrize('genre', ['Фантастика', 'Ужасы', 'Детективы', 'Мультфильмы', 'Комедии'])
-    def test_set_book_genre_name_in_list_and_genre_in_list(self,genre):
-        collector = BooksCollector()
+    def test_set_book_genre_name_in_list_and_genre_in_list(self,collector,genre):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre=genre)
@@ -63,8 +61,7 @@ class TestBooksCollectorPositive:
     # 4. тест метода get_book_genre
     # позитивная проверка: название книги есть в словаре
 
-    def test_get_book_genre_name_in_list(self):
-        collector = BooksCollector()
+    def test_get_book_genre_name_in_list(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -74,8 +71,7 @@ class TestBooksCollectorPositive:
     # 6. тест метода get_books_with_specific_genre
     # позитивная проверка: жанр есть в списке, книга с жанром есть в словаре
 
-    def test_get_books_with_specific_genre_genre_in_list_book_in_vocabular(self):
-        collector = BooksCollector()
+    def test_get_books_with_specific_genre_genre_in_list_book_in_vocabular(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -87,8 +83,7 @@ class TestBooksCollectorPositive:
     # 8. тест метода get_books_genre
     # позитивная проверка: в словаре есть книги
 
-    def test_get_books_genre_vocabular_is_not_empty(self):
-        collector = BooksCollector()
+    def test_get_books_genre_vocabular_is_not_empty(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -98,8 +93,7 @@ class TestBooksCollectorPositive:
     # 9. тест метода get_books_for_children
     # позитивная проверка: в словаре есть книги с жанром, разрешённом для детей
 
-    def test_get_books_for_children_vocabular_is_not_empty_has_book_for_kids(self):
-        collector = BooksCollector()
+    def test_get_books_for_children_vocabular_is_not_empty_has_book_for_kids(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -111,8 +105,7 @@ class TestBooksCollectorPositive:
     # 10. тест метода add_book_in_favorites
     # позитивная проверка: в словаре есть книга, в избранном нет книги
 
-    def test_add_book_in_favorites_book_is_in_vocabular_book_is_not_in_fovorites(self):
-        collector = BooksCollector()
+    def test_add_book_in_favorites_book_is_in_vocabular_book_is_not_in_fovorites(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.add_book_in_favorites(name='Золотой жук')
@@ -122,8 +115,7 @@ class TestBooksCollectorPositive:
     # 12. тест метода delete_book_from_favorites
     # позитивная проверка: в словаре есть книга, в избранном есть книга
 
-    def test_delete_book_from_favorites_book_is_in_vocabular_book_is_in_fovorites(self):
-        collector = BooksCollector()
+    def test_delete_book_from_favorites_book_is_in_vocabular_book_is_in_fovorites(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.add_book_in_favorites(name='Золотой жук')
@@ -134,8 +126,7 @@ class TestBooksCollectorPositive:
     # 13. тест метода get_list_of_favorites_books
     # позитивная проверка: в словаре есть книга, в избранном есть книга
 
-    def test_get_list_of_favorites_books_book_is_in_vocabular_book_is_in_fovorites(self):
-        collector = BooksCollector()
+    def test_get_list_of_favorites_books_book_is_in_vocabular_book_is_in_fovorites(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.add_book_in_favorites(name='Золотой жук')
@@ -157,8 +148,7 @@ class TestBooksCollectorNegative:
             'Учебник французского языка. Уровень C1. Франция - Россия'
         ]
     )
-    def test_add_new_book_name_more_than_forty_letters_negative(self,name):
-        collector = BooksCollector()
+    def test_add_new_book_name_more_than_forty_letters_negative(self,collector,name):
 
         collector.add_new_book(name)
 
@@ -167,8 +157,7 @@ class TestBooksCollectorNegative:
     # 3. тест метода set_book_genre
     # негативная проверка: название книги добавлено в словарь, жанр отсутствует в списке жанров
 
-    def test_set_book_genre_name_in_list_and_genre_not_in_list(self):
-        collector = BooksCollector()
+    def test_set_book_genre_name_in_list_and_genre_not_in_list(self,collector):
 
         collector.add_new_book('Учебник французского языка. Уровень C1')
         collector.set_book_genre(name='Учебник французского языка. Уровень C1', genre='Учебник')
@@ -178,8 +167,7 @@ class TestBooksCollectorNegative:
     # 5. тест метода get_book_genre
     # негативная проверка: названия книги нет в словаре
 
-    def test_get_book_genre_name_not_in_list(self):
-        collector = BooksCollector()
+    def test_get_book_genre_name_not_in_list(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -189,8 +177,7 @@ class TestBooksCollectorNegative:
     # 7. тест метода get_books_with_specific_genre
     # негативная проверка: жанр есть в списке, книги с жанром нет в словаре
 
-    def test_get_books_with_specific_genre_genre_in_list_book_not_in_vocabular(self):
-        collector = BooksCollector()
+    def test_get_books_with_specific_genre_genre_in_list_book_not_in_vocabular(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.set_book_genre(name='Золотой жук', genre='Детективы')
@@ -200,8 +187,7 @@ class TestBooksCollectorNegative:
     # 11. тест метода add_book_in_favorites
     # негативная проверка: в словаре есть книга, в избранном есть книга
 
-    def test_add_book_in_favorites_book_is_in_vocabular_book_is_in_fovorites(self):
-        collector = BooksCollector()
+    def test_add_book_in_favorites_book_is_in_vocabular_book_is_in_fovorites(self,collector):
 
         collector.add_new_book('Золотой жук')
         collector.add_book_in_favorites(name='Золотой жук')
