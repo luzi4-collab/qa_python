@@ -24,6 +24,27 @@ class TestBooksCollector:
     # напиши свои тесты ниже
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
 
+    # 0. тест метода add_new_book
+    # позитивная проверка - название книги от 1 до 40 символов включительно
+
+    @pytest.mark.parametrize(
+        'name', 
+        [
+            'У', 
+            'Уч',
+            'Учебник французского языка', 
+            'Учебник французского языка. Уровень C1.',
+            'Учебник французского языка Уровень C1-C2'
+        ]
+    )
+    def test_add_new_book_name_from_one_to_forty_letters_positive(self,name):
+        collector = BooksCollector()
+
+        collector.add_new_book(name)
+
+        assert len(collector.get_books_genre()) == 1
+
+
     # 1. тест метода add_new_book
     # негативная проверка - название книги длиннее 40 символов
 
